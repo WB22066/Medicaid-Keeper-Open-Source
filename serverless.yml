@@ -1,0 +1,75 @@
+# AWS Lambda Serverless Framework configuration
+service: medicaid-keeper-api
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-2
+  environment:
+    NODE_ENV: production
+    SERVERLESS: true
+    DATABASE_URL: ${env:DATABASE_URL}
+    JWT_SECRET: ${env:JWT_SECRET}
+    GMAIL_EMAIL: ${env:GMAIL_EMAIL}
+    GMAIL_APP_PASSWORD: ${env:GMAIL_APP_PASSWORD}
+
+functions:
+  api:
+    handler: dist/lambda.handler
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+    timeout: 30
+    memorySize: 256
+
+plugins:
+  - serverless-offline
+  - serverless-esbuild
+
+custom:
+  esbuild:
+    bundle: true
+    minify: true
+    external:
+      - pg-native
+      - encoding
+    packager: npm
+    platform: node
+    target: node18
+    format: esm
+
+resources:
+  Resources:
+    # CloudFront distribution for static assets (optional)
+    CloudFrontDistribution:
+      Type: AWS::CloudFront::Distribution
+      Properties:
+        DistributionConfig:
+          Origins:
+            - DomainName: !GetAtt ApiGatewayRestApi.RestApiId.execute-api.${self:provider.region}.amazonaws.com
+              Id: api-gateway
+              CustomOriginConfig:
+                HTTPPort: 443
+                OriginProtocolPolicy: https-only
+          DefaultCacheBehavior:
+            TargetOriginId: api-gateway
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+              - PUT
+              - POST
+              - PATCH
+              - DELETE
+            CachedMethods:
+              - GET
+              - HEAD
+            ForwardedValues:
+              QueryString: true
+              Headers:
+                - Authorization
+                - Content-Type

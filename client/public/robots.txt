@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /forgot-password
+Allow: /assets/
+
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /profile
+Disallow: /activities
+Disallow: /api/
+Disallow: /user-profile/
+Disallow: /user-activities/
+Disallow: /state-portal
+Disallow: /verify-email
+Disallow: /reset-password
+
+# Sitemap: https://your-domain.com/sitemap.xml

@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom activity type colors - OBBA Compliant */
+.activity-employment { background-color: #93C5FD !important; color: #1f2937 !important; }
+.activity-work-programs { background-color: #60A5FA !important; color: #ffffff !important; }
+.activity-educational-programs { background-color: #3B82F6 !important; color: #ffffff !important; }
+.activity-community-service { background-color: #2563EB !important; color: #ffffff !important; }
+
+.legend-employment { background-color: #93C5FD; }
+.legend-work-programs { background-color: #60A5FA; }
+.legend-educational-programs { background-color: #3B82F6; }
+.legend-community-service { background-color: #2563EB; }
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 9%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(0, 0%, 40%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 9%);
+  --border: hsl(0, 0%, 70%);
+  --input: hsl(0, 0%, 70%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(120, 61%, 34%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(0, 0%, 96%);
+  --accent-foreground: hsl(0, 0%, 9%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --warning: hsl(36, 100%, 47%);
+  --warning-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 70%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 4%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 4%, 30%);
+  --input: hsl(240, 4%, 30%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(120, 61%, 34%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 4%, 16%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --warning: hsl(36, 100%, 47%);
+  --warning-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 5%, 84%);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Hide scrollbar for horizontal scroll areas */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Force scrollbars to always be visible */
+.scrollbar-always-visible {
+  overflow-y: scroll !important;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(0, 0, 0, 0.3) transparent; /* Firefox */
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.scrollbar-always-visible::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-always-visible::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-always-visible::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.scrollbar-always-visible::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* NUCLEAR OPTION: Hide ALL overlays including Vite - TEMPORARILY DISABLED FOR MODAL FIX */
+/*
+.replit-error-overlay,
+.replit-runtime-error-modal,
+[data-replit-overlay],
+[class*="replit-overlay"],
+[class*="runtime-error"],
+[class*="error-overlay"],
+iframe[src*="replit"],
+iframe[title*="replit"],
+iframe[name*="replit"],
+div[style*="position: fixed"][style*="inset: 0"],
+div[style*="position: fixed"][style*="background"],
+#__vite_plugin_react_preamble_installed__ + div,
+#vite-error-overlay,
+[data-vite-error-overlay],
+.vite-error-overlay,
+vite-error-overlay,
+iframe[src*="vite-error-overlay"],
+iframe[title*="error-overlay"],
+div[style*="z-index: 99999"],
+div[style*="z-index: 9999"],
+div[id*="error"],
+div[class*="error"][style*="position: fixed"],
+div[style*="z-index"][style*="position: fixed"],
+div[style*="position: fixed"][style*="top: 0"],
+div[style*="position: fixed"][style*="left: 0"],
+div[style*="position: fixed"][style*="right: 0"],
+div[style*="position: fixed"][style*="bottom: 0"],
+div[style*="background: black"],
+div[style*="background-color: black"],
+div[style*="background: rgb(0, 0, 0)"],
+div[style*="background-color: rgb(0, 0, 0)"],
+div[style*="background: #000"],
+div[style*="background-color: #000"],
+[class*="overlay"],
+[id*="overlay"],
+[class*="modal"][style*="position: fixed"],
+[class*="dialog"][style*="position: fixed"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  z-index: -99999 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+}
+*/
+
+/* MODAL CENTERING FIX: Force activity modals to be perfectly centered */
+.modal-force-center {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 9999 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 1000px !important;
+  max-height: 90vh !important;
+  background-color: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+/* BACKUP: Multiple selector targeting */
+div[data-testid*="dialog-edit-activity"],
+div[data-testid*="dialog-add-activity"],
+[data-testid="dialog-edit-activity"],
+[data-testid="dialog-add-activity"],
+.max-w-4xl[data-testid*="dialog"],
+[class*="DialogContent"][data-testid*="dialog"] {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 9999 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Additional body-level override - DISABLED FOR MODAL DEBUG */
+/*
+body > div[style*="position: fixed"],
+body > div[style*="z-index"] {
+  display: none !important;
+}
+*/
+
+/* Google Places Autocomplete dropdown styling */
+.pac-container {
+  z-index: 99999 !important;
+  background-color: white !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+.pac-item {
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+}
+
+.pac-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.pac-item-selected {
+  background-color: #e5e7eb !important;
+}
+
+.pac-icon {
+  margin-right: 8px !important;
+}
+
+@layer utilities {
+  .text-warning {
+    color: var(--warning);
+  }
+  .bg-warning {
+    background-color: var(--warning);
+  }
+  .border-warning {
+    border-color: var(--warning);
+  }
+  .hover\:bg-warning:hover {
+    background-color: var(--warning);
+  }
+}

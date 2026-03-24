@@ -1,0 +1,45 @@
+node_modules
+dist
+build
+coverage
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+*.zip
+
+# Environment files (allow .env.example and .env.sample)
+.env
+.env.*
+!.env.example
+!.env.sample
+REPLIT_EXPORT.env
+
+# Assets that should not be in public repo
+attached_assets/
+public/presentations/
+
+# Operational output artifacts (not source code)
+server/audit-reports/
+
+# Replit-specific files (contain environment-specific config and secrets)
+.replit
+replit.md
+replit.nix
+
+# Build & cache artifacts
+.turbo
+.cache
+.vite
+.esbuild
+*.log
+logs
+
+# Personal test data (exclude from public repo)
+batch-load-data/
+scripts/backfill-test-accounts-compliance.ts
+scripts/activate-test-accounts.ts
+scripts/verify-batch-enrollees.ts
+
+# Test output with personal data
+tests/integration/test-results-*.log

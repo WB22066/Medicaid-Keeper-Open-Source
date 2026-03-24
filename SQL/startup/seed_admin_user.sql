@@ -1,0 +1,13 @@
+-- Bootstrap Admin Account
+-- ============================================================================
+-- Admin account creation is handled in Node.js (server/storage/alert-storage.ts)
+-- because passwords must be bcrypt-hashed at runtime.
+--
+-- On first startup, if no admin user exists in the database:
+--   - Email:    ADMIN_EMAIL env var, or APP_ADMIN_EMAIL, or "admin@localhost"
+--   - Username: ADMIN_USERNAME env var, or "admin"
+--   - Password: ADMIN_PASSWORD env var, or "admin" (change immediately!)
+--
+-- This SQL file is kept for documentation purposes only.
+-- The actual admin creation logic runs as part of the database startup sequence.
+-- ============================================================================
